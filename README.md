@@ -109,3 +109,10 @@ UDI_Store_Web-Site_Project/
     ├── profile.html
     ├── register.html
     └── selector.html
+```
+
+## Ссылка на сайт
+
+Проект размещён на хостинге Render:
+
+https://udi-store-web-site-project.onrender.com
