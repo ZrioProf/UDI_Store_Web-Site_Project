@@ -90,8 +90,6 @@ UDI_Store_Web-Site_Project/
 │   ├── css/
 │   │   └── style.css
 │   ├── images/
-│   ├── js/
-│   │   └── main.js
 │   └── uploads/
 │
 └── templates/
