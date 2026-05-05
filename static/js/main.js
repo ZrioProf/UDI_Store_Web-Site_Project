@@ -1,4 +1,15 @@
-// Здесь позже появятся небольшие интерактивные функции сайта.
-// Например: подтверждение удаления товара, обновление количества в корзине и т.д.
+// Небольшие интерактивные функции для UDI Store.
 
-console.log("UDI Store loaded");
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("UDI Store loaded");
+
+    // Автоматически скрываем flash-сообщения через несколько секунд.
+    const alerts = document.querySelectorAll(".alert");
+
+    alerts.forEach(function (alert) {
+        setTimeout(function () {
+            const bootstrapAlert = bootstrap.Alert.getOrCreateInstance(alert);
+            bootstrapAlert.close();
+        }, 4500);
+    });
+});
