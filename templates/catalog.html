@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог — UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Каталог дронов</h1>
+        <p>Выберите модель под свои задачи: путешествия, видеосъёмка, обучение или FPV-полёты.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <form class="catalog-filter-panel mb-5" method="get" action="{{ url_for('main.catalog') }}">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="form-label" for="searchInput">Поиск</label>
+                    <input type="text"
+                           id="searchInput"
+                           name="q"
+                           class="form-control"
+                           placeholder="Например: Mini, Air, FPV..."
+                           value="{{ search_query }}">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label" for="categorySelect">Категория</label>
+                    <select id="categorySelect" name="category" class="form-select">
+                        {% if not active_category %}
+                            <option value="" selected>Все категории</option>
+                        {% else %}
+                            <option value="">Все категории</option>
+                        {% endif %}
+
+                        {% for category in categories %}
+                            {% if active_category == category.slug %}
+                                <option value="{{ category.slug }}" selected>{{ category.name }}</option>
+                            {% else %}
+                                <option value="{{ category.slug }}">{{ category.name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label" for="sortSelect">Сортировка</label>
+                    <select id="sortSelect" name="sort" class="form-select">
+
+                        {% if sort == "newest" %}
+                            <option value="newest" selected>Сначала новые</option>
+                        {% else %}
+                            <option value="newest">Сначала новые</option>
+                        {% endif %}
+
+                        {% if sort == "price_asc" %}
+                            <option value="price_asc" selected>Сначала дешевле</option>
+                        {% else %}
+                            <option value="price_asc">Сначала дешевле</option>
+                        {% endif %}
+
+                        {% if sort == "price_desc" %}
+                            <option value="price_desc" selected>Сначала дороже</option>
+                        {% else %}
+                            <option value="price_desc">Сначала дороже</option>
+                        {% endif %}
+
+                        {% if sort == "name_asc" %}
+                            <option value="name_asc" selected>По названию</option>
+                        {% else %}
+                            <option value="name_asc">По названию</option>
+                        {% endif %}
+
+                        {% if sort == "stock_desc" %}
+                            <option value="stock_desc" selected>По остатку на складе</option>
+                        {% else %}
+                            <option value="stock_desc">По остатку на складе</option>
+                        {% endif %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label" for="stockSelect">Наличие</label>
+                    <select id="stockSelect" name="stock" class="form-select">
+                        {% if not stock_filter %}
+                            <option value="" selected>Все</option>
+                        {% else %}
+                            <option value="">Все</option>
+                        {% endif %}
+
+                        {% if stock_filter == "in_stock" %}
+                            <option value="in_stock" selected>В наличии</option>
+                        {% else %}
+                            <option value="in_stock">В наличии</option>
+                        {% endif %}
+                    </select>
+                </div>
+
+                <div class="col-12 d-flex gap-2 flex-wrap mt-3">
+                    <button class="btn btn-primary" type="submit">
+                        Применить фильтры
+                    </button>
+
+                    <a href="{{ url_for('main.catalog') }}" class="btn btn-outline-dark">
+                        Сбросить
+                    </a>
+                </div>
+
+            </div>
+        </form>
+
+        <div class="row g-4">
+            {% for product in products %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="product-card h-100">
+                        <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}">
+
+                        <div class="product-category">{{ product.category.name }}</div>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p>{{ product.short_description }}</p>
+
+                        {% if product.stock > 0 %}
+                            <div class="stock-line">В наличии: {{ product.stock }} шт.</div>
+                        {% else %}
+                            <div class="stock-line out">Нет в наличии</div>
+                        {% endif %}
+
+                        <div class="product-bottom">
+                            <span>{{ "{:,}".format(product.price).replace(",", " ") }} ₽</span>
+
+                            <a href="{{ url_for('main.product_detail', product_id=product.id) }}"
+                               class="btn btn-dark btn-sm">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="empty-cart">
+                        <h2>Товары не найдены</h2>
+                        <p>Попробуйте изменить поисковый запрос, категорию или фильтры.</p>
+
+                        <a href="{{ url_for('main.catalog') }}" class="btn btn-primary">
+                            Сбросить фильтры
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

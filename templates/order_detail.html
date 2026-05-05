@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ №{{ order.id }} — UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Заказ №{{ order.id }}</h1>
+        <p>Подробная информация о заказе пользователя.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="success-card mb-4">
+            <h2>Информация о заказе</h2>
+            <p>
+                <strong>Дата оформления:</strong>
+                {{ order.created_at.strftime("%d.%m.%Y %H:%M") }}
+            </p>
+            <p>
+                <strong>Статус:</strong>
+                {{ order.status }}
+            </p>
+            <p>
+                <strong>Итоговая сумма:</strong>
+                {{ "{:,}".format(order.total_price).replace(",", " ") }} ₽
+            </p>
+        </div>
+
+        <h2 class="mb-4 fw-bold">Товары в заказе</h2>
+
+        <div class="cart-list">
+            {% for item in order.items %}
+                <div class="cart-item">
+                    <img src="{{ url_for('static', filename=item.product.image_path) }}"
+                         alt="{{ item.product.name }}">
+
+                    <div class="cart-info">
+                        <h3>{{ item.product.name }}</h3>
+                        <p>{{ item.product.short_description }}</p>
+                        <strong>
+                            Цена на момент покупки:
+                            {{ "{:,}".format(item.price_at_purchase).replace(",", " ") }} ₽
+                        </strong>
+                    </div>
+
+                    <div class="cart-actions">
+                        <span class="cart-quantity">
+                            × {{ item.quantity }}
+                        </span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-4">
+            <a href="{{ url_for('main.profile') }}" class="btn btn-primary">
+                Вернуться в профиль
+            </a>
+
+            <a href="{{ url_for('main.catalog') }}" class="btn btn-outline-dark">
+                В каталог
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

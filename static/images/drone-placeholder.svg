@@ -1,0 +1,30 @@
+<svg width="900" height="520" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="520" rx="42" fill="url(#paint0_linear)"/>
+  <ellipse cx="450" cy="430" rx="210" ry="34" fill="#07101F" opacity="0.28"/>
+  <path d="M220 190H342L405 245" stroke="#CED9F2" stroke-width="28" stroke-linecap="round"/>
+  <path d="M680 190H558L495 245" stroke="#CED9F2" stroke-width="28" stroke-linecap="round"/>
+  <path d="M270 330H360L410 280" stroke="#CED9F2" stroke-width="24" stroke-linecap="round"/>
+  <path d="M630 330H540L490 280" stroke="#CED9F2" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="198" cy="188" r="58" fill="#1A2747"/>
+  <circle cx="702" cy="188" r="58" fill="#1A2747"/>
+  <circle cx="252" cy="332" r="48" fill="#1A2747"/>
+  <circle cx="648" cy="332" r="48" fill="#1A2747"/>
+  <ellipse cx="198" cy="188" rx="118" ry="22" fill="#E9EEFB" opacity="0.82"/>
+  <ellipse cx="702" cy="188" rx="118" ry="22" fill="#E9EEFB" opacity="0.82"/>
+  <ellipse cx="252" cy="332" rx="88" ry="18" fill="#E9EEFB" opacity="0.72"/>
+  <ellipse cx="648" cy="332" rx="88" ry="18" fill="#E9EEFB" opacity="0.72"/>
+  <rect x="365" y="210" width="170" height="112" rx="42" fill="#222D4B"/>
+  <rect x="390" y="234" width="120" height="74" rx="34" fill="#0E1426"/>
+  <circle cx="450" cy="271" r="31" fill="#5D8DFF"/>
+  <circle cx="450" cy="271" r="18" fill="#0B1020"/>
+  <circle cx="458" cy="263" r="8" fill="#BBD0FF"/>
+  <text x="450" y="92" text-anchor="middle" fill="#F7FAFF" font-family="Arial, sans-serif" font-size="44" font-weight="800">UDI</text>
+  <text x="450" y="132" text-anchor="middle" fill="#9EB8FF" font-family="Arial, sans-serif" font-size="20" font-weight="700">Un1verse Digital Innovations</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="900" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1022"/>
+      <stop offset="0.55" stop-color="#182A55"/>
+      <stop offset="1" stop-color="#496DAE"/>
+    </linearGradient>
+  </defs>
+</svg>

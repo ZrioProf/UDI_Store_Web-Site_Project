@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}О проекте — UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>О проекте</h1>
+        <p>UDI Store — учебное веб-приложение интернет-магазина дронов, созданное на Python и Flask.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="about-intro-card">
+            <div>
+                <p class="about-label">Un1verse Digital Innovations</p>
+                <h2>UDI Store</h2>
+                <p>
+                    UDI Store — это веб-приложение интернет-магазина дронов.
+                    Проект создан для демонстрации навыков разработки сайта на Flask:
+                    работы с базой данных, авторизации, каталогом, корзиной, заказами,
+                    REST API и административной панелью.
+                </p>
+            </div>
+
+            <div class="about-logo-box">
+                <strong>UDI</strong>
+                <span>Store</span>
+            </div>
+        </div>
+
+        <div class="about-grid mt-5">
+            <div class="about-card">
+                <h3>Цель проекта</h3>
+                <p>
+                    Создать удобный интернет-магазин, где пользователь может просматривать дроны,
+                    выбирать подходящие модели, добавлять товары в корзину и оформлять заказ.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Идея проекта</h3>
+                <p>
+                    Сайт вдохновлён современными магазинами техники, но имеет собственное название,
+                    структуру, оформление и набор функций. Основной акцент сделан на дронах.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Пользовательская часть</h3>
+                <p>
+                    Пользователь может зарегистрироваться, войти в аккаунт, открыть каталог,
+                    посмотреть товар, добавить его в корзину, оформить заказ и увидеть историю заказов.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Административная часть</h3>
+                <p>
+                    Администратор может добавлять новые товары, редактировать существующие,
+                    удалять товары, загружать изображения и управлять остатками на складе.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding about-tech-section">
+    <div class="container">
+        <div class="section-heading">
+            <p>Technology stack</p>
+            <h2>Использованные технологии</h2>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-card">
+                <span>Backend</span>
+                <strong>Python + Flask</strong>
+                <p>Основная серверная часть проекта, маршруты сайта и обработка запросов.</p>
+            </div>
+
+            <div class="tech-card">
+                <span>Database</span>
+                <strong>SQLite + SQLAlchemy</strong>
+                <p>Хранение пользователей, товаров, корзины, заказов и категорий.</p>
+            </div>
+
+            <div class="tech-card">
+                <span>Auth</span>
+                <strong>Flask-Login</strong>
+                <p>Регистрация, вход, выход и защита личного кабинета.</p>
+            </div>
+
+            <div class="tech-card">
+                <span>Frontend</span>
+                <strong>HTML, CSS, Bootstrap</strong>
+                <p>Адаптивный интерфейс, карточки товаров, формы и страницы сайта.</p>
+            </div>
+
+            <div class="tech-card">
+                <span>Forms</span>
+                <strong>Flask-WTF</strong>
+                <p>Формы регистрации, входа и управления товарами в админ-панели.</p>
+            </div>
+
+            <div class="tech-card">
+                <span>API</span>
+                <strong>REST API</strong>
+                <p>JSON-маршруты для получения списка товаров, категорий и конкретного товара.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="about-defense-card">
+            <div>
+                <p>Project result</p>
+                <h2>Что получилось в итоге</h2>
+            </div>
+
+            <ul>
+                <li>Полноценный каталог дронов с поиском, фильтрами и сортировкой.</li>
+                <li>Система регистрации и авторизации пользователей.</li>
+                <li>Корзина с проверкой остатков товара на складе.</li>
+                <li>Оформление заказа и сохранение истории покупок.</li>
+                <li>Админ-панель для управления товарами и изображениями.</li>
+                <li>REST API для получения данных в формате JSON.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

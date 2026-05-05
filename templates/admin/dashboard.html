@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель — UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Админ-панель</h1>
+        <p>Управление товарами и содержимым магазина UDI Store.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="admin-grid">
+            <div class="admin-stat-card">
+                <span>Товаров</span>
+                <strong>{{ products_count }}</strong>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Категорий</span>
+                <strong>{{ categories_count }}</strong>
+            </div>
+        </div>
+
+        <div class="admin-actions mt-4">
+            <a href="{{ url_for('admin.products') }}" class="btn btn-primary btn-lg">
+                Управлять товарами
+            </a>
+
+            <a href="{{ url_for('admin.create_product') }}" class="btn btn-outline-dark btn-lg">
+                Добавить товар
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

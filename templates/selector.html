@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Подбор дрона — UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Подбор дрона</h1>
+        <p>Выберите задачу, а сайт предложит подходящие модели.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="purpose-grid">
+            <a href="{{ url_for('main.selector', purpose='travel') }}" class="purpose-card">Путешествия</a>
+            <a href="{{ url_for('main.selector', purpose='video') }}" class="purpose-card">Видеосъёмка</a>
+            <a href="{{ url_for('main.selector', purpose='beginner') }}" class="purpose-card">Для новичка</a>
+            <a href="{{ url_for('main.selector', purpose='pro') }}" class="purpose-card">Профессиональная съёмка</a>
+            <a href="{{ url_for('main.selector', purpose='speed') }}" class="purpose-card">Скоростные FPV-полёты</a>
+        </div>
+
+        {% if purpose %}
+            <hr class="my-5">
+            <h2 class="mb-4">Рекомендуемые модели</h2>
+
+            <div class="row g-4">
+                {% for product in products %}
+                    <div class="col-md-4">
+                        <div class="product-card h-100">
+                            <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}">
+                            <h3>{{ product.name }}</h3>
+                            <p>{{ product.short_description }}</p>
+                            {% if product.stock > 0 %}
+                                <div class="stock-line">В наличии: {{ product.stock }} шт.</div>
+                            {% else %}
+                                <div class="stock-line out">Нет в наличии</div>
+                            {% endif %}
+                            <div class="product-bottom">
+                                <span>{{ "{:,}".format(product.price).replace(",", " ") }} ₽</span>
+                                <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="btn btn-dark btn-sm">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

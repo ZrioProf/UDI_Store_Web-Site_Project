@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Личный кабинет</h1>
+        <p>Информация об аккаунте и история заказов пользователя.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="profile-card mb-5">
+            <h2>{{ user.username }}</h2>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Дата регистрации:</strong> {{ user.created_at.strftime("%d.%m.%Y") }}</p>
+        </div>
+
+        <div class="section-heading text-start">
+            <p>Order history</p>
+            <h2>История заказов</h2>
+        </div>
+
+        {% if orders %}
+            <div class="orders-list">
+                {% for order in orders %}
+                    <div class="order-card">
+                        <div>
+                            <h3>Заказ №{{ order.id }}</h3>
+                            <p>
+                                Дата:
+                                <strong>{{ order.created_at.strftime("%d.%m.%Y %H:%M") }}</strong>
+                            </p>
+                            <p>
+                                Статус:
+                                <span class="order-status">{{ order.status }}</span>
+                            </p>
+                        </div>
+
+                        <div class="order-card-right">
+                            <strong>{{ "{:,}".format(order.total_price).replace(",", " ") }} ₽</strong>
+                            <a href="{{ url_for('main.order_detail', order_id=order.id) }}"
+                               class="btn btn-outline-dark btn-sm">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <h2>Заказов пока нет</h2>
+                <p>Добавьте товары в корзину и оформите первый заказ.</p>
+                <a href="{{ url_for('main.catalog') }}" class="btn btn-primary">
+                    Перейти в каталог
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

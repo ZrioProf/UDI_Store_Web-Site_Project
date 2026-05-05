@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} — Админ-панель UDI Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ title }}</h1>
+        <p>Заполните данные товара для каталога UDI Store.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="admin-form-card">
+            <form method="post" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        {{ form.name.label(class="form-label") }}
+                        {{ form.name(class="form-control") }}
+                    </div>
+
+                    <div class="col-md-4">
+                        {{ form.brand.label(class="form-label") }}
+                        {{ form.brand(class="form-control") }}
+                    </div>
+
+                    <div class="col-md-4">
+                        {{ form.price.label(class="form-label") }}
+                        {{ form.price(class="form-control") }}
+                    </div>
+
+                    <div class="col-md-4">
+                        {{ form.stock.label(class="form-label") }}
+                        {{ form.stock(class="form-control") }}
+                    </div>
+
+                    <div class="col-md-4">
+                        {{ form.category_id.label(class="form-label") }}
+                        {{ form.category_id(class="form-select") }}
+                    </div>
+
+                    <div class="col-12">
+                        {{ form.short_description.label(class="form-label") }}
+                        {{ form.short_description(class="form-control") }}
+                    </div>
+
+                    <div class="col-12">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", rows="5") }}
+                    </div>
+
+                    <div class="col-12">
+                        {{ form.specifications.label(class="form-label") }}
+                        {{ form.specifications(class="form-control", rows="4") }}
+                        <div class="form-text">
+                            Вводите характеристики через точку с запятой. Например:
+                            Вес: 249 г; Камера: 4K; Время полёта: 31 мин
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        {{ form.image.label(class="form-label") }}
+                        {{ form.image(class="form-control") }}
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            {{ form.is_featured(class="form-check-input") }}
+                            {{ form.is_featured.label(class="form-check-label") }}
+                        </div>
+                    </div>
+                </div>
+
+                {% if product %}
+                    <div class="current-image-box mt-4">
+                        <p class="mb-2"><strong>Текущее изображение:</strong></p>
+                        <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}">
+                    </div>
+                {% endif %}
+
+                <div class="d-flex gap-2 mt-4 flex-wrap">
+                    {{ form.submit(class="btn btn-primary") }}
+
+                    <a href="{{ url_for('admin.products') }}" class="btn btn-outline-dark">
+                        Назад к товарам
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

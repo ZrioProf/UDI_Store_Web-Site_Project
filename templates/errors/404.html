@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена — UDI Store{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <div class="container">
+        <div class="error-card">
+            <p class="error-code">404</p>
+            <h1>Страница не найдена</h1>
+            <p>
+                Возможно, ссылка была введена неправильно или страница была удалена.
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap justify-content-center">
+                <a href="{{ url_for('main.index') }}" class="btn btn-primary">
+                    На главную
+                </a>
+
+                <a href="{{ url_for('main.catalog') }}" class="btn btn-outline-dark">
+                    В каталог
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

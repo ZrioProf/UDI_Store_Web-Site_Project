@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}UDI Store — магазин дронов{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-badge">
+                    Un1verse Digital Innovations
+                </div>
+
+                <h1 class="home-hero-title">
+                    UDI Store
+                </h1>
+
+                <p class="home-hero-text">
+                    Премиальный интернет-магазин дронов для путешествий,
+                    видеосъёмки, обучения и динамичных FPV-полётов.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('main.catalog') }}" class="btn btn-primary btn-lg">
+                        Перейти в каталог
+                    </a>
+
+                    <a href="{{ url_for('main.selector') }}" class="btn btn-outline-light btn-lg">
+                        Подобрать дрон
+                    </a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div>
+                        <strong>4</strong>
+                        <span>категории</span>
+                    </div>
+
+                    <div>
+                        <strong>API</strong>
+                        <span>REST-маршруты</span>
+                    </div>
+
+                    <div>
+                        <strong>24/7</strong>
+                        <span>доступ к сайту</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <div class="hero-device-card">
+                    <img src="{{ url_for('static', filename='images/drone-placeholder.svg') }}" alt="UDI Drone">
+
+                    <div class="hero-device-info">
+                        <span>Featured model</span>
+                        <strong>UDI Mavic Pro X</strong>
+                        <p>Флагманская модель для качественной съёмки и стабильных полётов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding home-categories-section">
+    <div class="container">
+        <div class="section-heading">
+            <p>Drone series</p>
+            <h2>Выберите свою серию</h2>
+        </div>
+
+        <div class="home-category-grid">
+            <a href="{{ url_for('main.catalog', category='mini') }}" class="home-category-card">
+                <span>Mini</span>
+                <p>Компактные дроны для путешествий и первых полётов.</p>
+            </a>
+
+            <a href="{{ url_for('main.catalog', category='air') }}" class="home-category-card">
+                <span>Air</span>
+                <p>Универсальные модели для съёмки, прогулок и поездок.</p>
+            </a>
+
+            <a href="{{ url_for('main.catalog', category='mavic') }}" class="home-category-card">
+                <span>Mavic</span>
+                <p>Продвинутые дроны для качественного фото и видео.</p>
+            </a>
+
+            <a href="{{ url_for('main.catalog', category='fpv') }}" class="home-category-card">
+                <span>FPV</span>
+                <p>Динамичные модели для скорости и эффекта присутствия.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="featured">
+    <div class="container">
+        <div class="section-heading">
+            <p>Featured products</p>
+            <h2>Популярные модели</h2>
+        </div>
+
+        <div class="row g-4">
+            {% for product in featured_products %}
+                <div class="col-md-4">
+                    <div class="product-card h-100">
+                        <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}">
+
+                        <div class="product-category">{{ product.category.name }}</div>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p>{{ product.short_description }}</p>
+
+                        {% if product.stock > 0 %}
+                            <div class="stock-line">В наличии: {{ product.stock }} шт.</div>
+                        {% else %}
+                            <div class="stock-line out">Нет в наличии</div>
+                        {% endif %}
+
+                        <div class="product-bottom">
+                            <span>{{ "{:,}".format(product.price).replace(",", " ") }} ₽</span>
+
+                            <a href="{{ url_for('main.product_detail', product_id=product.id) }}"
+                               class="btn btn-dark btn-sm">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('main.catalog') }}" class="btn btn-primary btn-lg">
+                Смотреть весь каталог
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding home-workflow-section">
+    <div class="container">
+        <div class="section-heading">
+            <p>How it works</p>
+            <h2>Как работает UDI Store</h2>
+        </div>
+
+        <div class="workflow-grid">
+            <div class="workflow-card">
+                <div class="workflow-number">01</div>
+                <h3>Выберите дрон</h3>
+                <p>Откройте каталог, используйте фильтры и найдите подходящую модель.</p>
+            </div>
+
+            <div class="workflow-card">
+                <div class="workflow-number">02</div>
+                <h3>Добавьте в корзину</h3>
+                <p>Сайт проверит наличие товара и не позволит добавить больше, чем есть на складе.</p>
+            </div>
+
+            <div class="workflow-card">
+                <div class="workflow-number">03</div>
+                <h3>Оформите заказ</h3>
+                <p>После подтверждения заказ сохраняется в базе данных и отображается в профиле.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-cta-section">
+    <div class="container">
+        <div class="home-cta-card">
+            <div>
+                <p>Ready to fly?</p>
+                <h2>Найдите дрон под свои задачи</h2>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('main.selector') }}" class="btn btn-light btn-lg">
+                    Подбор дрона
+                </a>
+
+                <a href="{{ url_for('main.catalog') }}" class="btn btn-outline-light btn-lg">
+                    Каталог
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
